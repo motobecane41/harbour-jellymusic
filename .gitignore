@@ -1,0 +1,16 @@
+.DS_Store
+._*
+
+# sfdk build products
+RPMS/
+Makefile
+*.o
+moc_*
+harbour-jellymusic
+.qmake.stash
+documentation.list
+
+# local state (not versioned)
+.sfdk/
+.phone
+translations/*.qm

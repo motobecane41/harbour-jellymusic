@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-jellymusic
+Exec=harbour-jellymusic
+Name=JellyMusic
+Comment=Music player for Jellyfin
+Comment[fr]=Lecteur de musique pour Jellyfin
+
+[X-Sailjail]
+OrganizationName=io.github.motobecane41
+ApplicationName=harbour-jellymusic
+# Sandboxing disabled: inside the Sailjail sandbox the gstreamer backend
+# cannot play (connection refused), while the very same stream URL plays
+# fine outside (verified with gst-launch on the phone, 2026-12-20).
+# Same fix as harbour-bitume. Browsing keeps working.
+Sandboxing=Disabled
