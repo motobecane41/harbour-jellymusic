@@ -27,6 +27,7 @@ class JellyfinClient : public QObject
     Q_PROPERTY(QString username READ username NOTIFY usernameChanged)
     Q_PROPERTY(bool connected READ connected NOTIFY connectedChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
+    Q_PROPERTY(bool storageFailed MEMBER m_storageFailed NOTIFY storageFailedChanged)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     Q_PROPERTY(QVariantList artists READ artists NOTIFY artistsChanged)
     Q_PROPERTY(QVariantList genres READ genres NOTIFY genresChanged)
@@ -97,6 +98,7 @@ Q_SIGNALS:
     void usernameChanged();
     void connectedChanged();
     void busyChanged();
+    void storageFailedChanged();
     void errorChanged();
     void batchReady(const QVariantList &tracks, bool append);
     void favoriteChanged(const QString &id, bool enabled);
@@ -156,6 +158,8 @@ private:
     QVariantList m_lyrics;
     QString m_serverUrl;
     QString m_username;
+    void saveSession(const QJsonObject &session);
+    bool m_storageFailed = false;
     QString m_token;
     QString m_userId;
     bool m_authIsKey;

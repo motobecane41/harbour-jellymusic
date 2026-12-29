@@ -13,18 +13,16 @@ Page {
     property string genreId: ""
     property string genreName: ""
 
-    // Fixed top bar (does not scroll with the list)
-    HeaderCover {
-        id: heroHeader
-        pageOrientation: page.orientation
-        width: parent.width
-        imageId: page.genreId.length > 0 ? page.genreId : page.artistId
-        title: genreName.length > 0 ? genreName
-               : (artistName.length > 0 ? artistName : qsTr("Tous les albums"))
-    }
-
     SilicaListView {
         id: view
+        header: HeaderCover {
+            pageOrientation: page.orientation
+            width: view.width
+            imageId: page.genreId.length > 0 ? page.genreId : page.artistId
+            title: genreName.length > 0 ? genreName
+                   : (artistName.length > 0 ? artistName : qsTr("Tous les albums"))
+        }
+
         PullDownMenu {
             MenuItem {
                 visible: page.genreId.length > 0
@@ -41,17 +39,17 @@ Page {
             }
         }
         anchors {
-            top: heroHeader.bottom
+            top: parent.top
             left: parent.left
             right: parent.right
-            bottom: parent.bottom
+            bottom: playerBar.top
         }
         clip: true
         model: jellyfin.albumsModel
-        footer: Item { width: parent.width; height: playerBar.height }
 
         delegate: ListItem {
             width: ListView.view.width
+            contentHeight: Math.max(Theme.itemSizeSmall, Math.max(art.height, details.height) + 2 * Theme.paddingSmall)
             menu: ContextMenu {
                 MenuItem {
                     text: qsTr("Lecture aléatoire")
@@ -66,6 +64,7 @@ Page {
                 imageId: rowData.itemId
             }
             Column {
+                id: details
                 x: art.x + art.width + Theme.paddingMedium
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - x - Theme.horizontalPageMargin

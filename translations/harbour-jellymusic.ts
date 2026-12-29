@@ -4,12 +4,12 @@
 <context>
     <name>AlbumsPage</name>
     <message>
-        <location filename="../qml/pages/AlbumsPage.qml" line="57"/>
+        <location filename="../qml/pages/AlbumsPage.qml" line="55"/>
         <source>Lecture aléatoire</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AlbumsPage.qml" line="32"/>
+        <location filename="../qml/pages/AlbumsPage.qml" line="30"/>
         <source>Lecture aléatoire du genre</source>
         <translation type="unfinished"></translation>
     </message>
@@ -19,12 +19,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AlbumsPage.qml" line="36"/>
+        <location filename="../qml/pages/AlbumsPage.qml" line="34"/>
         <source>Plus récents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AlbumsPage.qml" line="36"/>
+        <location filename="../qml/pages/AlbumsPage.qml" line="34"/>
         <source>Nom</source>
         <translation type="unfinished"></translation>
     </message>
@@ -114,48 +114,48 @@
 <context>
     <name>JellyfinClient</name>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="114"/>
+        <location filename="../src/jellyfinclient.cpp" line="78"/>
         <source>Connexion TLS impossible. Vérifiez le certificat du serveur.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="115"/>
+        <location filename="../src/jellyfinclient.cpp" line="79"/>
         <source>Erreur réseau (code %1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="165"/>
+        <location filename="../src/jellyfinclient.cpp" line="129"/>
         <source>Identifiants refusés par le serveur Jellyfin.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="176"/>
-        <location filename="../src/jellyfinclient.cpp" line="452"/>
+        <location filename="../src/jellyfinclient.cpp" line="140"/>
+        <location filename="../src/jellyfinclient.cpp" line="424"/>
         <source>Réponse inattendue du serveur Jellyfin.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="345"/>
+        <location filename="../src/jellyfinclient.cpp" line="317"/>
         <source>Clé API refusée par le serveur Jellyfin.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="378"/>
+        <location filename="../src/jellyfinclient.cpp" line="350"/>
         <source>Non connecté à Jellyfin.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="428"/>
+        <location filename="../src/jellyfinclient.cpp" line="400"/>
         <source>Session expirée : reconnectez-vous.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="463"/>
+        <location filename="../src/jellyfinclient.cpp" line="435"/>
         <source>Aucun morceau disponible.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/jellyfinclient.cpp" line="909"/>
+        <location filename="../src/jellyfinclient.cpp" line="881"/>
         <source>Impossible de modifier les favoris.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -183,57 +183,62 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="44"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="48"/>
+        <source>Échec de l’enregistrement dans Sailfish Secrets. Déconnectez-vous pour effacer toute ancienne session locale.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LibraryPage.qml" line="52"/>
         <source>Lecture aléatoire</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="56"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="64"/>
         <source>Ajouts récents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="89"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="97"/>
         <source>Hors connexion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="90"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="98"/>
         <source>Rechercher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="91"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="99"/>
         <source>Favoris</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="92"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="100"/>
         <source>Playlists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="93"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="101"/>
         <source>Artistes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="94"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="102"/>
         <source>Genres</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="95"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="103"/>
         <source>Tous les albums</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="96"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="104"/>
         <source>Dernières écoutes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LibraryPage.qml" line="97"/>
+        <location filename="../qml/pages/LibraryPage.qml" line="105"/>
         <source>Les plus écoutés</source>
         <translation type="unfinished"></translation>
     </message>
@@ -250,7 +255,7 @@
     <name>NowPlayingPage</name>
     <message>
         <location filename="../qml/pages/NowPlayingPage.qml" line="15"/>
-        <location filename="../qml/pages/NowPlayingPage.qml" line="56"/>
+        <location filename="../qml/pages/NowPlayingPage.qml" line="63"/>
         <source>Paroles</source>
         <translation type="unfinished"></translation>
     </message>
@@ -275,17 +280,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NowPlayingPage.qml" line="62"/>
+        <location filename="../qml/pages/NowPlayingPage.qml" line="57"/>
+        <source>Télécharger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NowPlayingPage.qml" line="57"/>
+        <source>Déjà téléchargé</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/NowPlayingPage.qml" line="69"/>
         <source>Arrêt en fin de titre</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NowPlayingPage.qml" line="63"/>
+        <location filename="../qml/pages/NowPlayingPage.qml" line="70"/>
         <source>Minuterie activée · %1 min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/NowPlayingPage.qml" line="64"/>
+        <location filename="../qml/pages/NowPlayingPage.qml" line="71"/>
         <source>Minuterie de sommeil</source>
         <translation type="unfinished"></translation>
     </message>
@@ -417,32 +432,42 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/QueuePage.qml" line="15"/>
+        <location filename="../qml/pages/QueuePage.qml" line="16"/>
+        <source>Télécharger la file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QueuePage.qml" line="22"/>
         <source>Vider la file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/QueuePage.qml" line="17"/>
+        <location filename="../qml/pages/QueuePage.qml" line="24"/>
         <source>Morceau en cours</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/QueuePage.qml" line="33"/>
+        <location filename="../qml/pages/QueuePage.qml" line="41"/>
+        <source>Télécharger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/QueuePage.qml" line="46"/>
         <source>Monter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/QueuePage.qml" line="34"/>
+        <location filename="../qml/pages/QueuePage.qml" line="47"/>
         <source>Descendre</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/QueuePage.qml" line="35"/>
+        <location filename="../qml/pages/QueuePage.qml" line="48"/>
         <source>Retirer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/QueuePage.qml" line="39"/>
+        <location filename="../qml/pages/QueuePage.qml" line="52"/>
         <source>File vide</source>
         <translation type="unfinished"></translation>
     </message>
@@ -469,47 +494,52 @@
 <context>
     <name>ServerPage</name>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="23"/>
+        <location filename="../qml/pages/ServerPage.qml" line="24"/>
+        <source>Impossible de lire la session dans Sailfish Secrets. Déverrouillez le téléphone et relancez JellyMusic.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ServerPage.qml" line="31"/>
         <source>Connectez-vous avec un mot de passe ou une clé API. La session est mémorisée sur le téléphone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="33"/>
+        <location filename="../qml/pages/ServerPage.qml" line="41"/>
         <source>Adresse du serveur</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="43"/>
+        <location filename="../qml/pages/ServerPage.qml" line="51"/>
         <source>Utilisateur</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="51"/>
+        <location filename="../qml/pages/ServerPage.qml" line="59"/>
         <source>Mot de passe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="59"/>
+        <location filename="../qml/pages/ServerPage.qml" line="67"/>
         <source>Clé API (optionnel)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="60"/>
+        <location filename="../qml/pages/ServerPage.qml" line="68"/>
         <source>Si renseignée, elle remplace utilisateur + mot de passe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="66"/>
+        <location filename="../qml/pages/ServerPage.qml" line="74"/>
         <source>Connexion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="85"/>
+        <location filename="../qml/pages/ServerPage.qml" line="93"/>
         <source>Se déconnecter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ServerPage.qml" line="94"/>
+        <location filename="../qml/pages/ServerPage.qml" line="102"/>
         <source>Bibliothèque musicale (morceaux, albums, genres)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -540,37 +570,37 @@
 <context>
     <name>TrackDelegate</name>
     <message>
-        <location filename="../qml/components/TrackDelegate.qml" line="14"/>
+        <location filename="../qml/components/TrackDelegate.qml" line="15"/>
         <source>Lire ensuite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/TrackDelegate.qml" line="18"/>
+        <location filename="../qml/components/TrackDelegate.qml" line="19"/>
         <source>Ajouter à la file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/TrackDelegate.qml" line="23"/>
+        <location filename="../qml/components/TrackDelegate.qml" line="24"/>
         <source>Retirer des favoris</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/TrackDelegate.qml" line="23"/>
+        <location filename="../qml/components/TrackDelegate.qml" line="24"/>
         <source>Ajouter aux favoris</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/TrackDelegate.qml" line="27"/>
+        <location filename="../qml/components/TrackDelegate.qml" line="28"/>
         <source>Supprimer du téléphone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/TrackDelegate.qml" line="27"/>
+        <location filename="../qml/components/TrackDelegate.qml" line="28"/>
         <source>Télécharger</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/TrackDelegate.qml" line="31"/>
+        <location filename="../qml/components/TrackDelegate.qml" line="32"/>
         <source>Suppression locale</source>
         <translation type="unfinished"></translation>
     </message>
@@ -583,42 +613,42 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="42"/>
+        <location filename="../qml/pages/TracksPage.qml" line="40"/>
         <source>Télécharger l’album</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="42"/>
+        <location filename="../qml/pages/TracksPage.qml" line="40"/>
         <source>Télécharger la liste</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="54"/>
+        <location filename="../qml/pages/TracksPage.qml" line="52"/>
         <source>Trier : </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="55"/>
+        <location filename="../qml/pages/TracksPage.qml" line="53"/>
         <source>Nom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="55"/>
+        <location filename="../qml/pages/TracksPage.qml" line="53"/>
         <source>Plus récents</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="65"/>
+        <location filename="../qml/pages/TracksPage.qml" line="63"/>
         <source>Lecture aléatoire</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="73"/>
+        <location filename="../qml/pages/TracksPage.qml" line="71"/>
         <source> écoutes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TracksPage.qml" line="84"/>
+        <location filename="../qml/pages/TracksPage.qml" line="82"/>
         <source>Aucun morceau</source>
         <translation type="unfinished"></translation>
     </message>

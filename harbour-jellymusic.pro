@@ -30,3 +30,7 @@ DISTFILES += \
     harbour-jellymusic.desktop
 
 SAILFISHAPP_ICONS = 86x86 108x108 128x128 172x172
+CONFIG += link_pkgconfig
+PKGCONFIG += sailfishapp sailfishsecrets
+SOURCES += src/sessionstore.cpp src/secretbackend.cpp
+HEADERS += src/sessionstore.h src/secretbackend.h

@@ -53,6 +53,13 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: !player.local && player.currentIndex >= 0
+                enabled: downloads.ids.indexOf(player.currentId) < 0
+                text: enabled ? qsTr("Télécharger") : qsTr("Déjà téléchargé")
+                onClicked: downloads.add([player.queue[player.currentIndex]])
+            }
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: !player.local && player.currentIndex >= 0
                 text: qsTr("Paroles")
                 onClicked: pageStack.push(Qt.resolvedUrl("LyricsPage.qml"))
             }

@@ -39,6 +39,14 @@ Page {
             width: parent.width
             spacing: Theme.paddingSmall
             PageHeader { title: qsTr("Ma musique") }
+            Label {
+                visible: jellyfin.storageFailed
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                wrapMode: Text.WordWrap
+                color: Theme.errorColor
+                text: qsTr("Échec de l’enregistrement dans Sailfish Secrets. Déconnectez-vous pour effacer toute ancienne session locale.")
+            }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Lecture aléatoire")

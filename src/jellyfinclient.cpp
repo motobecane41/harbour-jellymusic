@@ -9,44 +9,8 @@
 #include <QStandardPaths>
 #include <QUrl>
 
-namespace {
-
-// Session storage: a JSON file in the app data directory (proven writable
-// under Sailjail; QSettings' location was unreliable inside the sandbox).
-QString sessionPath()
-{
-    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
-            + "/session.json";
-}
-
-QJsonObject readSession()
-{
-    QFile file(sessionPath());
-    if (file.open(QIODevice::ReadOnly)) {
-        const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
-        file.close();
-        if (doc.isObject())
-            return doc.object();
-    }
-    return QJsonObject();
-}
-
-void writeSession(const QJsonObject &session)
-{
-    QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
-    QFile file(sessionPath());
-    if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-        file.write(QJsonDocument(session).toJson());
-        file.close();
-    }
-}
-
-void clearSession()
-{
-    QFile::remove(sessionPath());
-}
-
-} // namespace
+#include "sessionstore.h"
+using namespace SessionStore;
 
 JellyfinClient::JellyfinClient(QObject *parent)
     : QObject(parent)
@@ -56,7 +20,7 @@ JellyfinClient::JellyfinClient(QObject *parent)
     , m_pageStart(0)
 {
     // Restore a previous session (the password is never stored, only the token)
-    const QJsonObject session = readSession();
+    const QJsonObject session = readSession(m_storageFailed);
     m_serverUrl = jsonValue(session, "serverUrl").toString();
     m_username = jsonValue(session, "username").toString();
     m_token = jsonValue(session, "token").toString();
@@ -98,7 +62,7 @@ void JellyfinClient::setBusy(bool busy)
 void JellyfinClient::applyAuth(QNetworkRequest *request)
 {
     const QByteArray scheme = "MediaBrowser Client=\"JellyMusic\", Device=\"SailfishOS\", "
-                              "DeviceId=\"harbour-jellymusic\", Version=\"4.4\"";
+                              "DeviceId=\"harbour-jellymusic\", Version=\"4.5\"";
     // Standard Authorization header for BOTH modes (API key or session token).
     // Jellyfin 12 ignores the legacy X-Emby-Authorization header: it answers
     // 400 on /Users/AuthenticateByName and 401 on every API route (verified
@@ -192,7 +156,7 @@ void JellyfinClient::login(const QString &serverUrl, const QString &username,
         session["authIsKey"] = false;
         session["musicLibraryId"] = m_musicLibraryId;
         session["musicLibraryName"] = m_musicLibraryName;
-        writeSession(session);
+        saveSession(session);
 
         emit serverUrlChanged();
         emit usernameChanged();
@@ -241,6 +205,12 @@ void JellyfinClient::resetLibrary()
     setError(QString());
 }
 
+void JellyfinClient::saveSession(const QJsonObject &session)
+{
+    m_storageFailed = !writeSession(session);
+    emit storageFailedChanged();
+}
+
 void JellyfinClient::logout()
 {
     if (!connected())
@@ -249,6 +219,8 @@ void JellyfinClient::logout()
     m_userId.clear();
     m_authIsKey = false;
     clearSession();
+    m_storageFailed = false;
+    emit storageFailedChanged();
     m_musicLibraryId.clear();
     m_musicLibraryName.clear();
     m_libraries.clear();
@@ -365,7 +337,7 @@ void JellyfinClient::finishKeyLogin(const QString &userId)
     session["authIsKey"] = true;
     session["musicLibraryId"] = m_musicLibraryId;
     session["musicLibraryName"] = m_musicLibraryName;
-    writeSession(session);
+    saveSession(session);
     emit usernameChanged();
     emit connectedChanged();
     if (m_musicLibraryId.isEmpty())
@@ -718,7 +690,7 @@ void JellyfinClient::setMusicLibrary(const QString &id, const QString &name)
     session["authIsKey"] = m_authIsKey;
     session["musicLibraryId"] = m_musicLibraryId;
     session["musicLibraryName"] = m_musicLibraryName;
-    writeSession(session);
+    saveSession(session);
     emit musicLibraryChanged();
 }
 

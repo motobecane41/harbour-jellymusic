@@ -1,7 +1,7 @@
 Name:       harbour-jellymusic
 
 Summary:    Music player for a Jellyfin server: artists, albums, genres
-Version:    4.4
+Version:    4.5
 Release:    2
 License:    GPLv3+
 URL:        https://github.com/motobecane41/harbour-jellymusic
@@ -12,6 +12,7 @@ BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Qml)
 BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  pkgconfig(Qt5Network)
+BuildRequires:  pkgconfig(sailfishsecrets)
 BuildRequires:  pkgconfig(Qt5Multimedia)
 BuildRequires:  desktop-file-utils
 

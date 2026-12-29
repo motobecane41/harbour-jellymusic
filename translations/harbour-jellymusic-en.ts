@@ -134,6 +134,10 @@
 <context>
     <name>LibraryPage</name>
     <message>
+        <source>Échec de l’enregistrement dans Sailfish Secrets. Déconnectez-vous pour effacer toute ancienne session locale.</source>
+        <translation>Could not save to Sailfish Secrets. Sign out to clear any previous local session.</translation>
+    </message>
+    <message>
         <source>Actualiser</source>
         <translation>Refresh</translation>
     </message>
@@ -203,6 +207,14 @@
 </context>
 <context>
     <name>NowPlayingPage</name>
+    <message>
+        <source>Télécharger</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Déjà téléchargé</source>
+        <translation>Already downloaded</translation>
+    </message>
     <message>
         <source>Arrêt en fin de titre</source>
         <translation>Stop after this track</translation>
@@ -336,6 +348,14 @@
 <context>
     <name>QueuePage</name>
     <message>
+        <source>Télécharger la file</source>
+        <translation>Download queue</translation>
+    </message>
+    <message>
+        <source>Télécharger</source>
+        <translation>Download</translation>
+    </message>
+    <message>
         <source>Descendre</source>
         <translation>Move down</translation>
     </message>
@@ -381,6 +401,10 @@
 </context>
 <context>
     <name>ServerPage</name>
+    <message>
+        <source>Impossible de lire la session dans Sailfish Secrets. Déverrouillez le téléphone et relancez JellyMusic.</source>
+        <translation>Cannot read the session from Sailfish Secrets. Unlock the phone and restart JellyMusic.</translation>
+    </message>
     <message>
         <source>Adresse du serveur</source>
         <translation>Server address</translation>

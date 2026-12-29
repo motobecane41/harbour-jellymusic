@@ -11,6 +11,9 @@
 
 #define CHECK(condition) do { if (!(condition)) qFatal("Failed: %s", #condition); } while (0)
 
+#ifdef MOCK_SECRETS
+namespace SecretBackend { extern bool unavailable; }
+#endif
 int main(int argc, char **argv)
 {
     QTemporaryDir root;
@@ -52,7 +55,28 @@ int main(int argc, char **argv)
     session.write(QString(R"({"serverUrl":"http://127.0.0.1:%1","userId":"a","token":"SECRET","musicLibraryId":"music"})")
                   .arg(server.serverPort()).toUtf8());
     session.close();
+#ifdef MOCK_SECRETS
+    SecretBackend::unavailable = true;
+    {
+        JellyfinClient delayed;
+        CHECK(delayed.connected() && delayed.property("storageFailed").toBool());
+        CHECK(session.open(QIODevice::ReadOnly));
+        CHECK(session.readAll().contains("SECRET"));
+        session.close();
+    }
+    SecretBackend::unavailable = false;
+#endif
     JellyfinClient client;
+    CHECK(client.connected());
+    CHECK(session.open(QIODevice::ReadOnly));
+    const QByteArray reference = session.readAll();
+    session.close();
+    CHECK(reference.contains("secretId") && !reference.contains("SECRET")
+          && !reference.contains("serverUrl"));
+    {
+        JellyfinClient reopened;
+        CHECK(reopened.connected() && reopened.serverUrl() == client.serverUrl());
+    }
     Downloads downloads(client);
     const QVariantMap a{{"trackId", "a"}, {"trkTitle", "A"}, {"imageId", "art"}, {"url", "SECRET"}};
     const QVariantMap b{{"trackId", "b"}};
@@ -164,6 +188,12 @@ int main(int argc, char **argv)
     Downloads afterRemoval(client);
     CHECK(afterRemoval.ids() == (QStringList() << "b"));
     client.logout();
+    CHECK(!session.exists());
+    CHECK(session.open(QIODevice::WriteOnly));
+    session.write(reference);
+    session.close();
+    JellyfinClient signedOut;
+    CHECK(!signedOut.connected());
     CHECK(afterRemoval.tracks().isEmpty());
     qInfo("offline tests passed");
 }

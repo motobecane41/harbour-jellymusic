@@ -15,6 +15,14 @@ Page {
             spacing: Theme.paddingLarge
 
             PageHeader { title: "JellyMusic" }
+            Label {
+                visible: jellyfin.storageFailed && !jellyfin.connected
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                wrapMode: Text.WordWrap
+                color: Theme.errorColor
+                text: qsTr("Impossible de lire la session dans Sailfish Secrets. Déverrouillez le téléphone et relancez JellyMusic.")
+            }
 
             Label {
                 x: Theme.horizontalPageMargin

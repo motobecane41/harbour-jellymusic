@@ -4,7 +4,7 @@ JellyMusic is a native Sailfish OS music player for your Jellyfin server.
 Browse your library, play existing playlists, follow synchronized lyrics
 and download albums for offline listening.
 
-**[Download JellyMusic 4.4 for ARM64](https://github.com/motobecane41/harbour-jellymusic/releases/download/v4.4/harbour-jellymusic-4.4-2.aarch64.rpm)** · [Release notes and checksums](https://github.com/motobecane41/harbour-jellymusic/releases/tag/v4.4)
+**[Download JellyMusic 4.5 for ARM64](https://github.com/motobecane41/harbour-jellymusic/releases/download/v4.5/harbour-jellymusic-4.5-2.aarch64.rpm)** · [Release notes and checksums](https://github.com/motobecane41/harbour-jellymusic/releases/tag/v4.5)
 
 ## Getting started
 
@@ -16,7 +16,8 @@ and download albums for offline listening.
 JellyMusic checks the system language at launch. The interface appears in French on French-language systems and in English everywhere else.
 
 The optional API key signs you in as the first user returned by the server.
-JellyMusic stores the session token or API key in `session.json`. It does not save your password.
+JellyMusic stores your session, including the username and access token or API key, in Sailfish Secrets. Your password is never saved.
+On upgrade, JellyMusic reads the session back from Secrets before replacing `session.json` with a reference. If migration fails, a warning appears and the previous file remains in plain text until migration succeeds or you sign out.
 Open the pull-down menu in **My music** to change server settings. Signing out clears the session and playback queue.
 
 ## Listening to music
@@ -36,7 +37,9 @@ Completed online plays are reported to Jellyfin. Offline plays stay on the phone
 
 ## Offline listening
 
-1. Long-press a track in an album or search results and choose **Download**. For a full album, open its track list and choose **Download album** from the pull-down menu.
+Downloads are grouped by server and user under `~/.local/share/io.github.motobecane41/harbour-jellymusic/offline/`. Track names and other metadata are in the `.audio.json` files next to the `.audio` files.
+
+1. Long-press a track in an album or search results and choose **Download**. You can also tap **Download** in **Now playing**. Pull down in an album, playlist or queue to download the whole list.
 2. Open **My music → Offline** to check progress and storage use or cancel active downloads. Filter by title, artist or album to shuffle only matching tracks.
 3. Tap a track to play the local copy, even after restarting in airplane mode. Long-press to remove the local copy without changing the server.
 

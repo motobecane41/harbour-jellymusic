@@ -1,4 +1,4 @@
-# [App] JellyMusic 4.4 – Your Jellyfin music library on Sailfish OS
+# [App] JellyMusic 4.5 – Your Jellyfin music library on Sailfish OS
 
 Hi everyone,
 
@@ -8,7 +8,7 @@ It’s a native Sailfish app. You can browse your artists, albums and genres, pl
 
 One detail I’d especially like feedback on is the lyrics view. Tap the song title in the player bar and choose **Lyrics**. If your server provides timed lyrics, the current line follows the music.
 
-**[Download JellyMusic 4.4 for ARM64](https://github.com/motobecane41/harbour-jellymusic/releases/tag/v4.4)**
+**[Download JellyMusic 4.5 for ARM64](https://github.com/motobecane41/harbour-jellymusic/releases/tag/v4.5)**
 
 Install the aarch64 RPM and sign in with your Jellyfin server URL and account. The interface follows your system language, with French and English available. Other languages default to English.
 

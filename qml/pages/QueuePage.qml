@@ -12,6 +12,13 @@ Page {
         model: player.queue
         header: PageHeader { title: qsTr("File d’attente") + " · " + list.count }
         PullDownMenu {
+            MenuItem {
+                text: qsTr("Télécharger la file")
+                enabled: list.count > 0
+                onClicked: downloads.add(player.queue.filter(function(track) {
+                    return String(track.url).indexOf("file:") !== 0
+                }))
+            }
             MenuItem { text: qsTr("Vider la file"); onClicked: player.clear() }
             MenuItem {
                 text: qsTr("Morceau en cours")
@@ -30,6 +37,12 @@ Page {
                 elide: Text.ElideRight
             }
             menu: ContextMenu {
+                MenuItem {
+                    text: qsTr("Télécharger")
+                    visible: String(modelData.url).indexOf("file:") !== 0
+                             && downloads.ids.indexOf(modelData.trackId) < 0
+                    onClicked: downloads.add([modelData])
+                }
                 MenuItem { text: qsTr("Monter"); enabled: index > 0; onClicked: player.move(index, index-1) }
                 MenuItem { text: qsTr("Descendre"); enabled: index+1 < list.count; onClicked: player.move(index, index+1) }
                 MenuItem { text: qsTr("Retirer"); onClicked: player.removeAt(index) }

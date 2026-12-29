@@ -1,3 +1,9 @@
+* Wed Dec 30 2026 motobecane41 - 4.5-2
+- Scroll album and track headers with their lists and size rows to fit artwork.
+
+* Wed Dec 30 2026 motobecane41 - 4.5-1
+- Store sessions in Sailfish Secrets and download from Now Playing and Queue.
+
 * Sun Dec 27 2026 motobecane41 - 4.4-2
 - Update the application organization and migrate existing local data.
 

@@ -18,19 +18,17 @@ Page {
             jellyfin.loadAlbumTracks(albumId, sortBy)
     }
 
-    // Fixed top bar (does not scroll with the list)
-    HeaderCover {
-        id: heroHeader
-        pageOrientation: page.orientation
-        width: parent.width
-        imageId: albumId
-        title: heading
-    }
-
     SilicaListView {
         id: view
+        header: HeaderCover {
+            pageOrientation: page.orientation
+            width: view.width
+            imageId: albumId
+            title: heading
+        }
+
         anchors {
-            top: heroHeader.bottom
+            top: parent.top
             left: parent.left
             right: parent.right
             bottom: playerBar.top

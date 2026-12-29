@@ -1,10 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 
-// Fixed top bar for drill-down pages: page title right-aligned, hugging
-// the left side of the parent item's artwork on the right; the left of
-// the bar stays empty. The pages anchor their list below it, so the bar
-// stays put while the list scrolls.
+// Inline list header. ListView controls its position during pull-down.
 Item {
     id: root
 
@@ -12,11 +9,8 @@ Item {
     property string title: ""
     property int pageOrientation: Orientation.Portrait
 
-    // Silica already reserves the side cutout in landscape. The list below
-    // follows this header via heroHeader.bottom.
-    y: pageOrientation === Orientation.Portrait ? Screen.topCutout.height : 0
-
-    height: cover.height + 2 * Theme.paddingMedium
+    readonly property real topInset: pageOrientation === Orientation.Portrait ? Screen.topCutout.height : 0
+    height: topInset + Math.max(cover.height, titleLabel.height) + 2 * Theme.paddingMedium
 
     Label {
         id: titleLabel
@@ -24,6 +18,7 @@ Item {
             right: cover.left
             rightMargin: Theme.paddingMedium
             verticalCenter: parent.verticalCenter
+            verticalCenterOffset: root.topInset / 2
         }
         width: parent.width - cover.width - Theme.paddingMedium
                - 2 * Theme.horizontalPageMargin
@@ -40,6 +35,7 @@ Item {
             right: parent.right
             rightMargin: Theme.horizontalPageMargin
             verticalCenter: parent.verticalCenter
+            verticalCenterOffset: root.topInset / 2
         }
         width: 120
         height: 120

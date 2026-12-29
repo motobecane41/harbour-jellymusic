@@ -5,6 +5,7 @@ import Sailfish.Silica 1.0
 // artist — album subtitle. Shared by TracksPage and SearchPage.
 ListItem {
     id: root
+    contentHeight: Math.max(Theme.itemSizeSmall, Math.max(art.height, details.height) + 2 * Theme.paddingSmall)
 
     property var track
     property bool offline: false
@@ -54,6 +55,7 @@ ListItem {
     }
 
     Column {
+        id: details
         x: art.x + art.width + Theme.paddingMedium
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width - x - Theme.horizontalPageMargin
